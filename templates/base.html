@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django blog</title>
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+
+<body>
+    <div>
+        <header>
+            <div class="nav_left">
+                <h1><a href="{% url 'home' %}">Django blog</a></h1>
+            </div>
+            <div class="nav_right">
+                <a href="{% url 'post_new' %}">+ new blog post</a>
+            </div>
+        </header>
+        {% if user.is_authenticated %}
+        <p>Hi {{ user.username }} !</p>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+        {% else %}
+        <P>you're not logged in</P>
+        <a href="{% url 'login' %}">Log in</a>
+        {% endif %}
+
+        {% block content %}
+        {% endblock content %}
+    </div>
+</body>
+
+</html>

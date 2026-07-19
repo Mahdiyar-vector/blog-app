@@ -1,0 +1,11 @@
+{% extends 'base.html'%}
+
+{% block content %}
+<div class="post-entry">
+    <h2>{{ post.title }}</h2>
+    <P>{{ post.body }}</P>
+</div>
+
+<p><a href="{% url 'post_edit' post.pk %}">+ Edit blog post</a></p>
+<P><a href="{% url 'post_delete' post.pk %}">+ Delete blog post</a></P>
+{% endblock content %}
